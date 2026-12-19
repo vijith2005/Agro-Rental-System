@@ -1,6 +1,7 @@
 import axios from "axios";
 import { clearSession, getAuthToken } from "../utils/session";
 
+const runtimeConfig = window.__APP_CONFIG__ || {};
 const trimTrailingSlash = (url) => String(url || "").trim().replace(/\/+$/, "");
 
 const normalizeServiceBaseUrl = (url, fallbackUrl, endpointPattern) => {
@@ -8,29 +9,33 @@ const normalizeServiceBaseUrl = (url, fallbackUrl, endpointPattern) => {
   return endpointPattern ? baseUrl.replace(endpointPattern, "") : baseUrl;
 };
 
+const gatewayBaseUrl = trimTrailingSlash(
+  runtimeConfig.VITE_API_GATEWAY_URL || import.meta.env.VITE_API_GATEWAY_URL || ""
+);
+
 const authBaseUrl = normalizeServiceBaseUrl(
-  import.meta.env.VITE_AUTH_API_URL,
-  "http://localhost:8081/api/v1",
+  runtimeConfig.VITE_AUTH_API_URL || import.meta.env.VITE_AUTH_API_URL,
+  gatewayBaseUrl ? `${gatewayBaseUrl}/api/v1` : "http://localhost:8081/api/v1",
   /\/(?:auth|users)$/i
 );
 const profileBaseUrl = normalizeServiceBaseUrl(
-  import.meta.env.VITE_USER_MANAGEMENT_API_URL,
-  "http://localhost:8082/api/v1/user-management",
+  runtimeConfig.VITE_USER_MANAGEMENT_API_URL || import.meta.env.VITE_USER_MANAGEMENT_API_URL,
+  gatewayBaseUrl ? `${gatewayBaseUrl}/api/v1/user-management` : "http://localhost:8082/api/v1/user-management",
   /\/profiles$/i
 );
 const equipmentBaseUrl = normalizeServiceBaseUrl(
-  import.meta.env.VITE_EQUIPMENT_API_URL,
-  "http://localhost:8083/api/v1",
+  runtimeConfig.VITE_EQUIPMENT_API_URL || import.meta.env.VITE_EQUIPMENT_API_URL,
+  gatewayBaseUrl ? `${gatewayBaseUrl}/api/v1` : "http://localhost:8083/api/v1",
   /\/equipment$/i
 );
 const rentalBaseUrl = normalizeServiceBaseUrl(
-  import.meta.env.VITE_RENTAL_API_URL,
-  "http://localhost:8084/api",
+  runtimeConfig.VITE_RENTAL_API_URL || import.meta.env.VITE_RENTAL_API_URL,
+  gatewayBaseUrl ? `${gatewayBaseUrl}/api` : "http://localhost:8084/api",
   /\/(?:rentals|messages|damage-reports|tickets)$/i
 );
 const paymentBaseUrl = normalizeServiceBaseUrl(
-  import.meta.env.VITE_PAYMENT_API_URL,
-  "http://localhost:8085/api",
+  runtimeConfig.VITE_PAYMENT_API_URL || import.meta.env.VITE_PAYMENT_API_URL,
+  gatewayBaseUrl ? `${gatewayBaseUrl}/api` : "http://localhost:8085/api",
   /\/payments$/i
 );
 

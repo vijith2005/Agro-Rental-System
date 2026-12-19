@@ -81,7 +81,7 @@ const SiteHeader = () => {
       <div className="site-brand">
         <div className="site-badge">A</div>
         <div className="site-text">
-          <div className="site-title">AGRO RENT</div>
+          <div className="site-title">AGRICULTURE EQUIPMENT RENTAL</div>
           <div className="site-subtitle">SMART FARM SOLUTIONS</div>
         </div>
       </div>
