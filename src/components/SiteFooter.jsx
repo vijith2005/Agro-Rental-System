@@ -45,9 +45,9 @@ const SiteFooter = () => {
         </div>
 
         <div className="site-footer-brand">
-          <div className="site-footer-logo">AGRO RENT</div>
+          <div className="site-footer-logo">Agriculture Equipment Rental</div>
           <p className="site-footer-text">
-            Agro Rent helps farmers access modern equipment and trusted
+            Agriculture Equipment Rental helps farmers access modern equipment and trusted
             operators to grow faster, reduce downtime, and manage costs
             confidently.
           </p>
@@ -58,7 +58,7 @@ const SiteFooter = () => {
         </div>
       </div>
       <div className="site-footer-bottom">
-        <span>© 2026 Agro Rent. All rights reserved.</span>
+        <span>© 2026 Agriculture Equipment Rental. All rights reserved.</span>
         <div className="site-footer-legal">
           <a href="#">Terms of Use</a>
           <a href="#">Privacy Policy</a>
